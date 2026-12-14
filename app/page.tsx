@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="overflow-x-clip">
         <HeroSection />
         {/* Post-home sections with subtle InwardContours background */}
         <div className="relative">
