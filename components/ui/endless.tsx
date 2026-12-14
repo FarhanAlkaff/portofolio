@@ -318,6 +318,7 @@ export default function Endless({
         <div className="endless-world" ref={worldRef}>
           {images.map((url) => (
             <div className="endless-plane" key={url}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt="" loading="eager" decoding="async" />
             </div>
           ))}
