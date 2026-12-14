@@ -1,0 +1,201 @@
+/* globals.css — Ahmad Farhan Portfolio
+   Kill-AI-slop principles applied:
+   - One accent (#22d3ee cyan) — no indigo/violet
+   - Solid surfaces, no glassmorphism
+   - Tight deliberate spacing scale
+   - No emoji decoration
+*/
+
+@import "tailwindcss";
+
+/* ── CSS Custom Properties on :root (Dark default, Light via [data-theme="light"]) ── */
+:root {
+  --color-bg:        #09090b;
+  --color-surface:   #18181b;
+  --color-surface-2: #27272a;
+  --color-nav-bg:    rgba(9, 9, 11, 0.82);
+  --color-nav-mobile: rgba(9, 9, 11, 0.96);
+  --color-border:    rgba(255,255,255,0.08);
+  --color-border-sm: rgba(255,255,255,0.05);
+  --color-text:      #fafafa;
+  --color-muted:     #a1a1aa;
+  --color-muted-2:   #71717a;
+  --color-accent:    #22d3ee;
+  --color-accent-hover: #06b6d4;
+  --color-accent-dim:#0e4a56;
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-primary:    #22d3ee;
+
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg: 12px;
+
+  --shadow-card:  0 1px 2px 0 rgba(0,0,0,0.6);
+  --shadow-hover: 0 4px 20px 0 rgba(0,0,0,0.5);
+}
+
+[data-theme="light"] {
+  --color-bg:        #fafafa;
+  --color-surface:   #ffffff;
+  --color-surface-2: #f4f4f5;
+  --color-nav-bg:    rgba(250, 250, 250, 0.85);
+  --color-nav-mobile: rgba(250, 250, 250, 0.98);
+  --color-border:    rgba(9, 9, 11, 0.1);
+  --color-border-sm: rgba(9, 9, 11, 0.06);
+  --color-text:      #09090b;
+  --color-muted:     #3f3f46;
+  --color-muted-2:   #52525b;
+  --color-accent:    #0891b2;
+  --color-accent-hover: #0e7490;
+  --color-accent-dim:#cffafe;
+  --color-background: #fafafa;
+  --color-foreground: #09090b;
+  --color-primary:    #0891b2;
+  color-scheme: light;
+}
+
+/* ── Tailwind theme tokens (for utility generation) ── */
+@theme {
+  --font-display: var(--font-display, ui-sans-serif, system-ui, sans-serif);
+  --font-sans: var(--font-sans-custom, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-mono-custom, ui-monospace, "JetBrains Mono", monospace);
+  --color-accent: #22d3ee;
+  --color-bg: #09090b;
+  --color-surface: #18181b;
+}
+
+/* ── Base reset (layered so Tailwind v4 utilities always win) ── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Selection ── */
+::selection { background-color: var(--color-accent); color: var(--color-bg); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-surface-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted-2); }
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ══ Utility helpers ══════════════════════════════════════════════ */
+.bg-surface    { background-color: var(--color-surface); }
+.bg-surface-2  { background-color: var(--color-surface-2); }
+.border-subtle { border: 1px solid var(--color-border); }
+.text-muted    { color: var(--color-muted); }
+.text-accent   { color: var(--color-accent); }
+.section-pad   { padding-top: 7rem; padding-bottom: 7rem; }
+
+/* Subtle page-color cushion so text over contour lines stays effortless to read */
+.contour-readable :is(h1, h2, h3, p, li, a, label, span):not(.bg-surface *) {
+  text-shadow: 0 0 10px var(--color-bg), 0 0 22px var(--color-bg);
+}
+
+/* Adaptive AF28 logo (transparent background in both Dark and Light themes) */
+.brand-logo {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+[data-theme="light"] .brand-logo {
+  filter: none;
+  mix-blend-mode: multiply;
+}
+
+/* Override Tailwind's font-mono to use our JetBrains Mono variable */
+.font-mono, .font-code { font-family: var(--font-mono) !important; }
+
+/* ══ Keyframe animations ══════════════════════════════════════════ */
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.animate-marquee { animation: marquee 38s linear infinite; }
+.animate-marquee-reverse { animation: marquee-reverse 42s linear infinite; }
+.marquee-group:hover .animate-marquee,
+.marquee-group:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse { animation: none; }
+}
+
+/* Scroll-dot in Hero */
+@keyframes scroll-dot {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.animate-scroll-dot { animation: scroll-dot 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-scroll-dot { animation: none; } }
+
+/* Fade-in-up for section entrances */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Background beam glow blobs — CSS, no canvas */
+@keyframes beam-drift-1 {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50%       { transform: translateX(40px) translateY(-30px); }
+}
+@keyframes beam-drift-2 {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50%       { transform: translateX(-50px) translateY(20px); }
+}
+@keyframes beam-drift-3 {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50%       { transform: translateX(25px) translateY(40px); }
+}
+.beam-1 { animation: beam-drift-1 12s ease-in-out infinite; }
+.beam-2 { animation: beam-drift-2 16s ease-in-out infinite; }
+.beam-3 { animation: beam-drift-3 10s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .beam-1, .beam-2, .beam-3 { animation: none; }
+}
